@@ -52,3 +52,24 @@ it('keeps the multicolor fills of gmail', function () {
 
     expect($html)->toContain('fill="#fc413d"');
 });
+
+it('renders the google drive logo through the wrapper', function () {
+    $html = Blade::render('<x-lnx-ui::brand-logo name="google-drive" class="size-4" />');
+
+    expect($html)
+        ->toContain('<svg')
+        ->toContain('viewBox="0 0 192 192"')
+        ->toContain('class="size-4"')
+        ->toContain('aria-hidden="true"')
+        ->toContain('url(#gdrive-b)')
+        ->not->toContain('width="192"');
+});
+
+it('keeps the masked multicolor fills of google drive', function () {
+    $html = Blade::render('<x-lnx-ui::brand-logos.google-drive />');
+
+    expect($html)
+        ->toContain('mask="url(#gdrive-a)"')
+        ->toContain('stop-color="#ffe921"')
+        ->toContain('stop-color="#3186ff"');
+});
