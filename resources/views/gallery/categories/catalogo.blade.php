@@ -255,6 +255,10 @@
                             <x-lnx-ui::brand-logo name="gmail" class="size-6" />
                             Gmail
                         </span>
+                        <span class="inline-flex items-center gap-2 text-sm text-zinc-700 dark:text-zinc-200">
+                            <x-lnx-ui::brand-logo name="google-drive" class="size-6" />
+                            Google Drive
+                        </span>
                     </div>
                 </flux:card>
                 @if ($showSnippets ?? false)
