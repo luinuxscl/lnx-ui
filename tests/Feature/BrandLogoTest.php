@@ -73,3 +73,15 @@ it('keeps the masked multicolor fills of google drive', function () {
         ->toContain('stop-color="#ffe921"')
         ->toContain('stop-color="#3186ff"');
 });
+
+it('renders the whatsapp logo through the wrapper', function () {
+    $html = Blade::render('<x-lnx-ui::brand-logo name="whatsapp" class="size-4" />');
+
+    expect($html)
+        ->toContain('<svg')
+        ->toContain('viewBox="0 0 360 362"')
+        ->toContain('class="size-4"')
+        ->toContain('aria-hidden="true"')
+        ->toContain('fill="#25D366"')
+        ->not->toContain('width="360"');
+});
