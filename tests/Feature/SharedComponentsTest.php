@@ -176,3 +176,9 @@ it('does not render a breadcrumb trail', function () {
         ->toContain('Users')
         ->not->toContain('wire:navigate');
 });
+
+it('keeps the page header actions within the header width', function () {
+    $html = Blade::render('<x-lnx-ui::page-header title="Ficha"><x-slot:actions><button>Retirar</button></x-slot:actions></x-lnx-ui::page-header>');
+
+    expect($html)->toContain('max-w-full shrink-0 flex-wrap');
+});
