@@ -16,7 +16,7 @@
     };
 @endphp
 
-<div {{ $attributes->class('flex min-w-0 flex-col gap-1.5 rounded-xl border border-zinc-200 bg-white px-4 py-3.5 dark:border-white/10 dark:bg-zinc-900') }}>
+<div {{ $attributes->class('flex min-w-0 flex-col gap-1.5 rounded-xl border border-zinc-200 px-4 py-3.5 dark:border-white/10') }}>
     <div class="flex items-center justify-between gap-3">
         <span class="min-w-0 text-sm font-semibold text-zinc-900 dark:text-zinc-100">{{ $name }}</span>
         <flux:badge size="sm" variant="pill" :color="$color" :icon="$icon" class="shrink-0">{{ $status }}</flux:badge>

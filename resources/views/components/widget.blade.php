@@ -37,7 +37,7 @@
                     @if (filled($title) || isset($meta))
                         <div class="flex flex-wrap items-center gap-3">
                             @if (filled($title))
-                                <flux:heading level="3" class="truncate text-base font-semibold">{{ $title }}</flux:heading>
+                                <flux:heading level="3" size="lg" class="truncate !font-semibold">{{ $title }}</flux:heading>
                             @endif
 
                             @isset($meta)
