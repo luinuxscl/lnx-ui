@@ -1,3 +1,8 @@
 <x-lnx-ui::widget :title="__('Statistics')" :description="__('Overview')" href="#" span="6">
     <p class="text-sm text-zinc-500">{{ __('Content goes here.') }}</p>
 </x-lnx-ui::widget>
+
+<x-lnx-ui::widget title="Salud del sistema" href="/salud" href-variant="text" href-label="Ver detalle" :stretch="false">
+    <x-slot:meta><flux:badge size="sm" variant="pill" color="amber">1 aviso</flux:badge></x-slot:meta>
+    ...
+</x-lnx-ui::widget>
