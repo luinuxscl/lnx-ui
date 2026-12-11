@@ -85,6 +85,7 @@ Las cadenas de la galería viven en el namespace `lnx-ui::design-gallery` (`lang
 | `x-lnx-ui::summary-card` | `label`, `value`, `caption`, `change`, `icon`, `color` |
 | `x-lnx-ui::progress` | `label`, `value`, `max`, `hint` (todos opcionales salvo `value`) |
 | `x-lnx-ui::page-header` | `title`, `subtitle`, `eyebrow`, `icon`, `color`; slots `eyebrow` y `actions` |
+| `x-lnx-ui::page-tabs` | `items` (array de `label`, `href`, `current`, `badge`, `icon`), `variant` (`horizontal` por defecto o `vertical`), `label` (aria-label del `<nav>`) |
 | `x-lnx-ui::data-table` | `title` (opcional), `description`, `filters-label`, `paginate`, `table-class`, `container-class`; slots `filters`, `toolbar`, `actions` y el contenido de la tabla |
 | `x-lnx-ui::data-table-inline` | `title` (opcional), `description`, `paginate`, `table-class`, `container-class`; slots `filters`, `filtersActions`, `toolbar`, `actions` y el contenido de la tabla |
 | `x-lnx-ui::mail-list-item` | `sender`, `email`, `avatar`, `subject`, `preview`, `time`, `unread`, `starred`, `selected`, `badge` (`['label' => …, 'color' => …]`), `href`, `select-label`, `star-label`; slots `select`, `star` |
@@ -137,6 +138,15 @@ El `eyebrow` se puede pasar como texto o como slot cuando el contenido necesita 
         <time datetime="2026-11-02">{{ __('Monday, November 2, 2026') }}</time>
     </x-slot:eyebrow>
 </x-lnx-ui::page-header>
+```
+
+`page-tabs` son pestañas enlazadas a rutas: cada ítem es un enlace real con `wire:navigate` y la activa lleva `aria-current="page"`. Es presentacional: el consumidor filtra por permisos y pasa textos y `badge` ya traducidos o formateados. La variante `horizontal` (subrayado del acento en la activa) va bajo el `page-header` y se desplaza horizontalmente en móvil; `vertical` sirve de navegación lateral interna, con fondo suave del acento en la activa, y en móvil se muestra como fila desplazable. El `label` por defecto es «Secciones» (`lnx-ui::components.page_tabs`).
+
+```blade
+<x-lnx-ui::page-tabs :items="[
+    ['label' => __('General'), 'href' => route('admin.general'), 'current' => request()->routeIs('admin.general')],
+    ['label' => __('Users'), 'href' => route('admin.users'), 'current' => request()->routeIs('admin.users'), 'badge' => '12', 'icon' => 'users'],
+]" />
 ```
 
 `data-table-inline` es la variante compacta de `data-table` para barras de filtros: no muestra el rótulo de filtros y coloca el slot `filtersActions` (exportar, limpiar, etc.) alineado a la derecha dentro de la misma fila que `filters`, ajustándose a ancho completo en pantallas estrechas.
