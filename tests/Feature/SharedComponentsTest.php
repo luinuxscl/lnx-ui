@@ -162,11 +162,11 @@ it('renders the page header eyebrow as text or slot', function () {
 
     expect($text)
         ->toContain('Monday, November 2, 2026')
-        ->toContain('font-semibold')
+        ->toContain('mb-1 text-sm font-semibold')
         ->and($slot)
         ->toContain('<time datetime="2026-11-02">')
         ->and($without)
-        ->not->toContain('font-semibold');
+        ->not->toContain('mb-1 text-sm font-semibold');
 });
 
 it('does not render a breadcrumb trail', function () {
