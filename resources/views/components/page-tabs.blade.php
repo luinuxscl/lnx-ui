@@ -18,9 +18,9 @@
     ]) }}
 >
     <ul @class([
-        'flex gap-1',
+        'flex',
         '-mb-px gap-4' => ! $vertical,
-        'lg:flex-col' => $vertical,
+        'gap-1 lg:flex-col' => $vertical,
     ])>
         @foreach ($items as $item)
             @php
