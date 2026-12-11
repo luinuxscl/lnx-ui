@@ -69,7 +69,10 @@ Las cadenas de la galería viven en el namespace `lnx-ui::design-gallery` (`lang
 | `x-lnx-ui::stat` | `label`, `value`, `icon`, `color` |
 | `x-lnx-ui::stat-card` | `label`, `value`, `icon`, `color` (envuelve `stat` en `flux:card`) |
 | `x-lnx-ui::statistics-panel` | `title`, `updated-label` y `updated-icon` (opcionales); slots de métricas, `actions`, `description` y `empty` |
-| `x-lnx-ui::widget` | `title`, `description`, `href`, `href-label`, `span` (1–12), `empty`; slots `actions` y contenido |
+| `x-lnx-ui::widget` | `title`, `description`, `href`, `href-label`, `span` (1–12), `empty`, `href-variant` (`icon` por defecto, botón flecha; o `text`, enlace con `href-label`), `stretch` (`true` por defecto; `false` = altura natural y `self-start`); slots `actions`, `meta` (junto al título) y contenido |
+| `x-lnx-ui::kpi-tile` | `label`, `value`; `note`, `note-tone` (`muted` por defecto, `warning`, `danger`, `success`), `href` (toda la tarjeta pasa a ser un enlace), `meter` (0–100), `meter-label` (texto accesible del medidor); fusiona atributos en la raíz |
+| `x-lnx-ui::check-card` | `name`, `status`, `tone` (`ok` por defecto, `warning`, `critical`, `info`); `detail`, `href` + `action` (enlace); fusiona atributos en la raíz (`data-test`, `data-state`) |
+| `x-lnx-ui::bar-chart` | `series` (números), `labels` (eje X), `label` (aria-label, obligatorio); `titles` (tooltip por barra), `height` (180 por defecto). Eje Y con máximo «bonito» (1, 2, 5 × 10ⁿ) y tabla `sr-only` accesible |
 | `x-lnx-ui::trend-card` | `label`, `value`, `change`, `series` (array), `color` |
 | `x-lnx-ui::chart-card` | `label`, `value`; `description`, `help`, `change`, `trend`, `change-style` (`text` por defecto), `series` (array), `chart` (`line`/`bar`), `labels` (array), `color` |
 | `x-lnx-ui::metric-card` | `label`, `value`, `icon`; `description`, `help`, `change`, `trend`, `change-style` (`badge` por defecto), `color` |

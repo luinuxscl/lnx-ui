@@ -84,6 +84,59 @@
                     <x-lnx-ui::gallery-snippet name="widget" />
                 @endif
             </div>
+            <div id="widget-ops" class="scroll-mt-24 space-y-3">
+                <flux:heading level="3"><code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-sm dark:bg-zinc-800">x-lnx-ui::widget</code> <span class="text-sm font-normal text-zinc-500">meta + href-variant="text" + :stretch="false"</span></flux:heading>
+
+                <div class="grid grid-cols-12 items-start gap-4">
+                    <x-lnx-ui::widget :title="__('lnx-ui::design-gallery.ops_health')" href="#" href-variant="text" :href-label="__('lnx-ui::design-gallery.ops_view_detail')" span="6" :stretch="false">
+                        <x-slot:meta>
+                            <flux:badge size="sm" variant="pill" color="amber" icon="clock">{{ __('lnx-ui::design-gallery.ops_health_pill') }}</flux:badge>
+                        </x-slot:meta>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400">{{ __('lnx-ui::design-gallery.check_database_detail') }}</p>
+                    </x-lnx-ui::widget>
+                </div>
+            </div>
+            <div id="kpi-tile" class="scroll-mt-24 space-y-3">
+                <flux:heading level="3"><code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-sm dark:bg-zinc-800">x-lnx-ui::kpi-tile</code></flux:heading>
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                    <x-lnx-ui::kpi-tile :label="__('lnx-ui::design-gallery.kpi_open_requests')" value="18" :note="__('lnx-ui::design-gallery.kpi_open_requests_note')" note-tone="warning" href="#" data-test="kpi-open" />
+                    <x-lnx-ui::kpi-tile :label="__('lnx-ui::design-gallery.kpi_sla')" value="92%" :note="__('lnx-ui::design-gallery.kpi_sla_note')" :meter="92" :meter-label="__('lnx-ui::design-gallery.kpi_sla_meter')" />
+                    <x-lnx-ui::kpi-tile :label="__('lnx-ui::design-gallery.kpi_overdue')" value="$1.240.000" :note="__('lnx-ui::design-gallery.kpi_overdue_note')" note-tone="danger" />
+                    <x-lnx-ui::kpi-tile :label="__('lnx-ui::design-gallery.kpi_backups')" value="100%" :note="__('lnx-ui::design-gallery.kpi_backups_note')" note-tone="success" />
+                </div>
+                @if ($showSnippets ?? false)
+                    <x-lnx-ui::gallery-snippet name="kpi-tile" />
+                @endif
+            </div>
+            <div id="check-card" class="scroll-mt-24 space-y-3">
+                <flux:heading level="3"><code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-sm dark:bg-zinc-800">x-lnx-ui::check-card</code></flux:heading>
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                    <x-lnx-ui::check-card :name="__('lnx-ui::design-gallery.check_database')" :status="__('lnx-ui::design-gallery.check_database_status')" tone="ok" :detail="__('lnx-ui::design-gallery.check_database_detail')" data-test="check-db" data-state="ok" />
+                    <x-lnx-ui::check-card :name="__('lnx-ui::design-gallery.check_queue')" :status="__('lnx-ui::design-gallery.check_queue_status')" tone="warning" :detail="__('lnx-ui::design-gallery.check_queue_detail')" href="#" :action="__('lnx-ui::design-gallery.check_queue_action')" />
+                    <x-lnx-ui::check-card :name="__('lnx-ui::design-gallery.check_mail')" :status="__('lnx-ui::design-gallery.check_mail_status')" tone="critical" :detail="__('lnx-ui::design-gallery.check_mail_detail')" href="#" :action="__('lnx-ui::design-gallery.check_mail_action')" />
+                    <x-lnx-ui::check-card :name="__('lnx-ui::design-gallery.check_backups')" :status="__('lnx-ui::design-gallery.check_backups_status')" tone="info" :detail="__('lnx-ui::design-gallery.check_backups_detail')" />
+                </div>
+                @if ($showSnippets ?? false)
+                    <x-lnx-ui::gallery-snippet name="check-card" />
+                @endif
+            </div>
+            <div id="bar-chart" class="scroll-mt-24 space-y-3">
+                <flux:heading level="3"><code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-sm dark:bg-zinc-800">x-lnx-ui::bar-chart</code></flux:heading>
+
+                @php
+                    $opsSeries = [12, 18, 9, 27, 34, 6, 4];
+                    $opsDays = __('lnx-ui::design-gallery.ops_days');
+                    $opsTitles = array_map(fn ($day, $n) => __('lnx-ui::design-gallery.ops_requests_day', ['day' => $day, 'count' => $n]), $opsDays, $opsSeries);
+                @endphp
+                <x-lnx-ui::widget :title="__('lnx-ui::design-gallery.ops_requests_title')" span="12" :stretch="false">
+                    <x-lnx-ui::bar-chart :series="$opsSeries" :labels="$opsDays" :titles="$opsTitles" :label="__('lnx-ui::design-gallery.ops_requests_label')" />
+                </x-lnx-ui::widget>
+                @if ($showSnippets ?? false)
+                    <x-lnx-ui::gallery-snippet name="bar-chart" />
+                @endif
+            </div>
             <div id="trend-card" class="scroll-mt-24 space-y-3">
                 <flux:heading level="3"><code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-sm dark:bg-zinc-800">x-lnx-ui::trend-card</code></flux:heading>
 

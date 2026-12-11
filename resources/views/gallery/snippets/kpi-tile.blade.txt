@@ -1,0 +1,2 @@
+<x-lnx-ui::kpi-tile label="Solicitudes abiertas" value="18" note="3 sin responder" note-tone="warning" href="/solicitudes" />
+<x-lnx-ui::kpi-tile label="Cumplimiento de SLA" value="92%" note="Meta: 95%" :meter="92" meter-label="Cumplimiento de SLA: 92%" />
