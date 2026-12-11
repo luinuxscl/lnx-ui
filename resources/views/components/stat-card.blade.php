@@ -25,7 +25,7 @@
 @endif
 
     <flux:card @class([
-        'h-full transition duration-200',
+        'h-full transition duration-200 dark:bg-transparent',
         'group-hover:-translate-y-0.5 group-hover:border-zinc-300 dark:group-hover:border-zinc-600' => $isLink,
         'border-accent ring-1 ring-accent/40' => $active,
     ])>
