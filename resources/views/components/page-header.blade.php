@@ -24,7 +24,7 @@
             @endif
 
             <div class="flex flex-wrap items-center gap-3">
-                <flux:heading level="1" size="xl" class="!font-bold font-display">{{ $title }}</flux:heading>
+                <flux:heading level="1" size="xl" class="!font-semibold">{{ $title }}</flux:heading>
 
                 @if (isset($meta))
                     {{ $meta }}

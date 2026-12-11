@@ -1,0 +1,1 @@
+<x-lnx-ui::check-card name="Cola de trabajos" status="Con retraso" tone="warning" detail="48 trabajos en espera." href="/cola" action="Revisar cola" data-test="check-queue" />
