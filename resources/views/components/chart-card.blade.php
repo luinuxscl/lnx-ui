@@ -80,7 +80,7 @@
         : 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400';
 @endphp
 
-<flux:card {{ $attributes->class('flex h-full min-w-0 flex-col gap-4')->merge($groupAttributes) }}>
+<flux:card {{ $attributes->class('flex h-full min-w-0 flex-col gap-4 dark:bg-transparent')->merge($groupAttributes) }}>
     <div class="min-w-0">
         <flux:heading level="3" :id="$labelId">{{ $label }}</flux:heading>
 

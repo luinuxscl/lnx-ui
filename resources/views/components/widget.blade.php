@@ -30,7 +30,7 @@
 @endphp
 
 <div {{ $attributes->class([$spanClass, 'min-w-0', 'self-start' => ! $stretch]) }}>
-    <flux:card @class(['flex min-w-0 flex-col gap-4', 'h-full' => $stretch])>
+    <flux:card @class(['flex min-w-0 flex-col gap-4 dark:bg-transparent', 'h-full' => $stretch])>
         @if ($hasHeader)
             <div class="flex flex-wrap items-start justify-between gap-3">
                 <div class="min-w-0">

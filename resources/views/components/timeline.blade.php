@@ -13,7 +13,7 @@
     $tone = fn (string $color): string => \Luinuxscl\LnxUi\Tone::classes($color);
 @endphp
 
-<flux:card {{ $attributes->class('min-w-0') }}>
+<flux:card {{ $attributes->class('min-w-0 dark:bg-transparent') }}>
     @if ($hasHeader || isset($actions))
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div class="min-w-0">
