@@ -30,7 +30,7 @@
         : [];
 @endphp
 
-<flux:card {{ $attributes->class('flex h-full min-w-0 flex-col gap-3')->merge($groupAttributes) }}>
+<flux:card {{ $attributes->class('flex h-full min-w-0 flex-col gap-3 dark:bg-transparent')->merge($groupAttributes) }}>
     <span @class(['flex size-10 shrink-0 items-center justify-center rounded-md', $tone]) aria-hidden="true">
         <flux:icon :icon="$icon" class="size-5" />
     </span>

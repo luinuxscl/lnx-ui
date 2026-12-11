@@ -26,7 +26,7 @@
     <div {{ $attributes->class('h-full') }}>
 @endif
 
-    <flux:card @class(['flex h-full min-w-0 flex-col gap-4 transition duration-200', 'group-hover:-translate-y-0.5 group-hover:border-zinc-300 dark:group-hover:border-zinc-600' => $wholeLink])>
+    <flux:card @class(['flex h-full min-w-0 flex-col gap-4 transition duration-200 dark:bg-transparent', 'group-hover:-translate-y-0.5 group-hover:border-zinc-300 dark:group-hover:border-zinc-600' => $wholeLink])>
         @if (filled($icon) || filled($eyebrow) || isset($badges))
             <div class="flex flex-wrap items-start gap-x-3 gap-y-2">
                 <div class="flex items-center gap-3">

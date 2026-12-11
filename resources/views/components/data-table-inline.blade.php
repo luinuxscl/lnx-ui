@@ -16,7 +16,7 @@
     $tableClasses = trim('w-full '.(string) $tableClass);
 @endphp
 
-<flux:card {{ $attributes->class('overflow-hidden p-0') }}>
+<flux:card {{ $attributes->class('overflow-hidden p-0 dark:bg-transparent') }}>
     @if ($hasHeader)
         <div class="space-y-4 p-4 sm:p-6">
             @if (filled($title))

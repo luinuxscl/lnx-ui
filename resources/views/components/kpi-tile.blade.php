@@ -19,8 +19,8 @@
     $hasMeter = is_numeric($meter);
     $meterPercent = $hasMeter ? max(0, min(100, (float) $meter)) : 0;
 
-    $base = 'flex min-w-0 flex-col gap-1 rounded-xl border border-zinc-200 bg-white px-5 py-4 dark:border-white/10 dark:bg-white/10';
-    $interactive = 'transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:hover:border-zinc-600 dark:hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+    $base = 'flex min-w-0 flex-col gap-1 rounded-xl border border-zinc-200 bg-white px-5 py-4 dark:border-white/10 dark:bg-transparent';
+    $interactive = 'transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:hover:border-white/20 dark:hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
     $tag = filled($href) ? 'a' : 'div';
 @endphp
 
