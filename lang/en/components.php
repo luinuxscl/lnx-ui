@@ -3,6 +3,7 @@
 return [
     'select_message' => 'Select message from',
     'star_message' => 'Star message',
+    'page_tabs' => 'Sections',
 
     'widget_view_all' => 'View all',
     'widget_empty' => 'No data yet.',
