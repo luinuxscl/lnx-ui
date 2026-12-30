@@ -18,14 +18,14 @@ description: >-
 
 ## Mapa de repositorios
 
-| Rol | Ruta | Notas |
+| Rol | Repositorio (variable con su clon local) | Notas |
 | --- | --- | --- |
-| Paquete (fuente) | `/home/luinux/Code/lnx-ui` | Blade-only, `x-lnx-ui::`, galería y snippets |
-| Visor / borradores | `/home/luinux/Code/like-ui` | Composer `path` → `../lnx-ui`, `dev-develop` |
-| Producto de ejemplo | `/home/luinux/Code/crm-app` | App lnx + módulo `luinuxscl/crm`; el producto se llama **CRM** (no “LikeCRM” en UI) |
-| Kit | `/home/luinux/Code/lnx` | `create-ui-component`, galería admin |
+| Paquete (fuente) | `luinuxscl/lnx-ui` (`LNX_UI_PATH`) | Blade-only, `x-lnx-ui::`, galería y snippets |
+| Visor / borradores | `luinuxscl/like-ui` (`LIKE_UI_PATH`) | Composer `path` → `../lnx-ui`, `dev-develop` |
+| Producto de ejemplo | `luinuxscl/crm-app` (`CRM_APP_PATH`) | App lnx + módulo `luinuxscl/crm`; el producto se llama **CRM** (no “LikeCRM” en UI) |
+| Kit | `luinuxscl/lnx` (`LNX_PATH`) | `create-ui-component`, galería admin |
 
-Lee `.ai/rules/local.md` del proyecto activo antes de editar.
+Lee `.ai/rules/local.md` del proyecto activo antes de editar. Si alguna variable no está definida, localiza el clon (esa regla puede indicar la ruta) y expórtala antes de ejecutar los comandos.
 
 ## Flujo A — Borrador en Like UI (por defecto)
 
@@ -42,7 +42,7 @@ No dejes lógica de negocio en el borrador; solo presentación y datos fake.
 Usar cuando el usuario pida ver el componente **en contexto de producto** (pipeline, listas, formularios CRM).
 
 1. Confirma que `crm-app` ve el mismo `lnx-ui` que estás editando:
-   - Iteración rápida: `composer config repositories.lnx-ui path ../lnx-ui` + `symlink: true` y `composer require luinuxscl/lnx-ui:dev-develop` (como Like UI), **solo en local**; revierte antes de commitear en crm-app si el repo no debe fijar path.
+   - Iteración rápida: `composer config repositories.lnx-ui path "$LNX_UI_PATH"` + `symlink: true` y `composer require luinuxscl/lnx-ui:dev-develop` (como Like UI), **solo en local**; revierte antes de commitear en crm-app si el repo no debe fijar path.
    - Si ya publicaste tag: `composer update luinuxscl/lnx-ui` en crm-app.
 2. Integra el candidato en la **pantalla o ruta mínima** acordada (Livewire shell en la app, piezas en `x-lnx-ui::`), no dupliques markup que ya vive en el paquete.
 3. `npm run build` en crm-app si añades o cambias entradas JS.
@@ -55,7 +55,7 @@ Si el borrador sigue activo en Like UI, mantén **una sola API** (mismas props/s
 ### En `lnx-ui`
 
 ```bash
-cd /home/luinux/Code/lnx-ui
+cd "$LNX_UI_PATH"
 composer install
 vendor/bin/pest
 vendor/bin/pint   # si hubo PHP
@@ -64,7 +64,7 @@ vendor/bin/pint   # si hubo PHP
 ### En Like UI (path symlink)
 
 ```bash
-cd /home/luinux/Code/like-ui
+cd "$LIKE_UI_PATH"
 composer update luinuxscl/lnx-ui   # solo si cambió composer.json del paquete o lock
 npm install                        # si el paquete añadió deps npm nuevas
 npm run build
@@ -74,7 +74,7 @@ php artisan test --filter=Biblioteca   # o el test que cubra el borrador
 ### En crm-app (cuando participó en la preview)
 
 ```bash
-cd /home/luinux/Code/crm-app
+cd "$CRM_APP_PATH"
 composer update luinuxscl/lnx-ui
 npm install && npm run build
 php artisan test   # acota con --filter si la suite es pesada
